@@ -31,7 +31,7 @@ RUN DATE="$(date -u +%Y-%m-%d-%H:%M:%S-%Z)" && \
 # stdlib baked into upstream release binaries.
 RUN GOBIN=/bin go install -ldflags "-s -w" github.com/bdellegrazie/git-credential-github-app@v0.4.5
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG TARGETARCH
 
 ENV GOROOT="/usr/local/go" \
