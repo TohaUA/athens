@@ -244,12 +244,15 @@ func TestE2EMainPortInUseIsFatal(t *testing.T) {
 }
 
 func TestE2EPprofPortInUseDoesNotStopProxy(t *testing.T) {
+	// Reserve pprof first: freeAddr releases its listener, so allocating the
+	// primary HTTP port first would let busyAddr claim the same port.
+	pprofAddr := busyAddr(t)
 	addr := freeAddr(t)
 	p := startProxy(t, map[string]string{
 		"ATHENS_STORAGE_TYPE": "memory",
 		"ATHENS_PORT":         addr,
 		"ATHENS_ENABLE_PPROF": "true",
-		"ATHENS_PPROF_PORT":   busyAddr(t),
+		"ATHENS_PPROF_PORT":   pprofAddr,
 	})
 
 	p.waitForOutput(t, "pprof server failed")
